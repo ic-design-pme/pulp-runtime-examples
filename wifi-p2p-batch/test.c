@@ -20,7 +20,7 @@
 #include <stdint.h>
 #include <unistd.h>
 
-//#define RF
+#define RF
 #define MCS       0
 #define NUM_FRAME 1000
 
@@ -35,18 +35,53 @@ int bit_err;
 int bit_err_total;
 int pkt_err_total;
 
+volatile uint32_t* txmm_p = (volatile uint32_t*)0x1A400000;
+volatile uint32_t* rxmm_p = (volatile uint32_t*)0x1A401000;
+volatile uint32_t* txintf_p = (volatile uint32_t*)0x1A402000;
+volatile uint32_t* rxintf_p = (volatile uint32_t*)0x1A403000;
+volatile uint32_t* tx_p = (volatile uint32_t*)0x1A404000;
+volatile uint32_t* rx_p = (volatile uint32_t*)0x1A405000;
+
+void reset()
+{ 
+  /*
+  for (int i=0;i<8;i++)
+    *(txintf_p+0) = 0;
+  for (int i=0;i<32;i++)
+    *(txintf_p+0) = 0xFFFFFFFF;
+  for (int i=0;i<8;i++)
+    *(txintf_p+0) = 0;
+
+  for (int i=0;i<8;i++)
+    *(rxintf_p+0) = 0;
+  for (int i=0;i<32;i++)
+    *(rxintf_p+0) = 0xFFFFFFFF;
+  for (int i=0;i<8;i++)
+    *(rxintf_p+0) = 0;
+
+  for (int i=0;i<8;i++)
+    *(tx_p+0) = 0;
+  for (int i=0;i<32;i++)
+    *(tx_p+0) = 0xFFFFFFFF;
+  for (int i=0;i<8;i++)
+    *(tx_p+0) = 0;
+  */
+    
+  for (int i=0;i<8;i++)
+    *(rx_p+0) = 0;
+  for (int i=0;i<32;i++)
+    *(rx_p+0) = 0xFFFFFFFF;
+  for (int i=0;i<8;i++)
+    *(rx_p+0) = 0;
+
+  pos_delay_busy_us(1);
+}
+
+
 int main()
 {
   printf("=== ITB WiFi P2P batch ===\r\n");
   
-  printf("Setting register variables\r\n");
-  volatile uint32_t* txmm_p = (volatile uint32_t*)0x1A400000;
-  volatile uint32_t* rxmm_p = (volatile uint32_t*)0x1A401000;
-  volatile uint32_t* txintf_p = (volatile uint32_t*)0x1A402000;
-  volatile uint32_t* rxintf_p = (volatile uint32_t*)0x1A403000;
-  volatile uint32_t* tx_p = (volatile uint32_t*)0x1A404000;
-  volatile uint32_t* rx_p = (volatile uint32_t*)0x1A405000;
-
 #ifdef RF
   // Use RF
   printf("Writing to register for loopback RF\r\n");
@@ -63,6 +98,8 @@ int main()
   pkt_err_total = 0;
   for (int n = 0; n < NUM_FRAME; n ++)
   {
+    reset();
+    
     // Clear RX
     for (int i = 0; i <= RX_LEN_STREAM_P2; i++)
       data_rx[i] = 0;
@@ -101,8 +138,10 @@ int main()
     
     printf("Frame: %05d, MCS: %d, LEN: %d bytes, bit_error: %d bits\r\n", n+1, mcs, RX_LEN_STREAM, bit_err);
   }
-  printf("Total BER (%d frame): %.1e\r\n", NUM_FRAME, (float)bit_err_total/(NUM_FRAME*RX_LEN_STREAM*8));
-  printf("Total PER (%d frame): %.1e (%d/%d)\r\n", NUM_FRAME, (float)pkt_err_total/NUM_FRAME, pkt_err_total, NUM_FRAME);
+  printf("Total bit error: %d, Total bit streamed: %d\r\n", bit_err_total, (NUM_FRAME*RX_LEN_STREAM*8));
+  printf("Total packet error: %d, Total packet send: %d\r\n", pkt_err_total, NUM_FRAME);
+  //printf("Total BER (%d frame): %.1e\r\n", NUM_FRAME, (float)bit_err_total/(NUM_FRAME*RX_LEN_STREAM*8));
+  //printf("Total PER (%d frame): %.1e (%d/%d)\r\n", NUM_FRAME, (float)pkt_err_total/NUM_FRAME, pkt_err_total, NUM_FRAME);
   pos_delay_busy_us(200*1000);
 
   return 0;
