@@ -1,9 +1,25 @@
-export VSIM_PATH=/home/erwin/pulp_box/pulpissimo/sim
-source /home/erwin/pulp_box/pulp-runtime/configs/pulpissimo.sh
-source /home/erwin/pulp_box/pulp-runtime/configs/rtl.sh
+# Source HW location
+export VSIM_PATH=/home/erwin/pulp_repo/pulpissimo/sim
 
-source /home/erwin/pulp_box/pulp-runtime/configs/pulpissimo.sh
-source /home/erwin/pulp_box/pulp-runtime/configs/fpgas/pulpissimo/zcu102.sh
+# Source SW for simulation
+source /home/erwin/pulp_repo/pulp-runtime/configs/pulpissimo.sh
+source /home/erwin/pulp_repo/pulp-runtime/configs/rtl.sh
 
-source /home/erwin/pulp_box/pulp-runtime/configs/external_clk_sim.sh
-source /home/erwin/pulp_box/pulp-runtime/configs/fpgas/pulpissimo/genesys2.sh
+# Source SW for FPGA with FLL
+source /home/erwin/pulp_repo/pulp-runtime/configs/pulpissimo.sh
+source /home/erwin/pulp_repo/pulp-runtime/configs/fpgas/pulpissimo/zcu102.sh
+
+# Source SW for tapeout without FLL
+source /home/erwin/pulp_repo/pulp-runtime/configs/external_clk_sim.sh
+source /home/erwin/pulp_repo/pulp-runtime/configs/fpgas/pulpissimo/genesys2.sh
+
+# Git commands
+git status
+git branch
+git branch -a
+
+git diff --stat master v2.0.0-baseline
+git diff --stat HEAD origin/$(git branch --show-current)
+git fetch origin && git diff --stat origin/$(git branch --show-current)
+
+git switch master
