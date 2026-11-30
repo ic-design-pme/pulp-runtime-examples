@@ -22,4 +22,5 @@ git diff --stat master v2.0.0-baseline
 git diff --stat HEAD origin/$(git branch --show-current)
 git fetch origin && git diff --stat origin/$(git branch --show-current)
 
+git checkout example/axi-gcd
 git switch master
