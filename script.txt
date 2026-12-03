@@ -13,14 +13,31 @@ source /home/erwin/pulp_repo/pulp-runtime/configs/fpgas/pulpissimo/zcu102.sh
 source /home/erwin/pulp_repo/pulp-runtime/configs/external_clk_sim.sh
 source /home/erwin/pulp_repo/pulp-runtime/configs/fpgas/pulpissimo/genesys2.sh
 
+# Questasim open saved waveform
+do /home/erwin/pulp_repo/pulp-runtime-examples/hello-sim/wave.do
+
+#################################################################
 # Git commands
+#################################################################
+
+# Check status
 git status
 git branch
 git branch -a
 
+3 Comparing
 git diff --stat master v2.0.0-baseline
 git diff --stat HEAD origin/$(git branch --show-current)
 git fetch origin && git diff --stat origin/$(git branch --show-current)
 
+# Create branch
+git checkout -b example/udma-gcd/apb-cfg-regs v2.0.0-baseline
+git push -u origin example/udma-gcd/apb-cfg-regs
+
+# Switch branch
 git checkout example/axi-gcd
 git switch master
+
+# Create tag
+git tag -a v0.1 -m "Implemented APB to uDMA CFG register example."
+git push origin v0.1
