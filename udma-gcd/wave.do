@@ -43,8 +43,17 @@ add wave -noupdate -color Gold /tb_pulp/i_dut/soc_domain_i/pulp_soc_i/soc_periph
 add wave -noupdate -color Gold /tb_pulp/i_dut/soc_domain_i/pulp_soc_i/soc_peripherals_i/i_udma/i_gcd/u_reg_if/r_gcd_data_r
 add wave -noupdate -color Gold /tb_pulp/i_dut/soc_domain_i/pulp_soc_i/soc_peripherals_i/i_udma/i_gcd/u_reg_if/s_wr_addr
 add wave -noupdate -color Gold /tb_pulp/i_dut/soc_domain_i/pulp_soc_i/soc_peripherals_i/i_udma/i_gcd/u_reg_if/s_rd_addr
+add wave -noupdate /tb_pulp/i_dut/soc_domain_i/pulp_soc_i/soc_peripherals_i/i_udma/i_gcd/gcd_core_0/clk
+add wave -noupdate /tb_pulp/i_dut/soc_domain_i/pulp_soc_i/soc_peripherals_i/i_udma/i_gcd/gcd_core_0/rst_n
+add wave -noupdate /tb_pulp/i_dut/soc_domain_i/pulp_soc_i/soc_peripherals_i/i_udma/i_gcd/gcd_core_0/start
+add wave -noupdate -radix decimal /tb_pulp/i_dut/soc_domain_i/pulp_soc_i/soc_peripherals_i/i_udma/i_gcd/gcd_core_0/a
+add wave -noupdate -radix decimal /tb_pulp/i_dut/soc_domain_i/pulp_soc_i/soc_peripherals_i/i_udma/i_gcd/gcd_core_0/b
+add wave -noupdate /tb_pulp/i_dut/soc_domain_i/pulp_soc_i/soc_peripherals_i/i_udma/i_gcd/gcd_core_0/ready
+add wave -noupdate /tb_pulp/i_dut/soc_domain_i/pulp_soc_i/soc_peripherals_i/i_udma/i_gcd/gcd_core_0/done
+add wave -noupdate -radix decimal /tb_pulp/i_dut/soc_domain_i/pulp_soc_i/soc_peripherals_i/i_udma/i_gcd/gcd_core_0/r
+add wave -noupdate /tb_pulp/i_dut/soc_domain_i/pulp_soc_i/soc_peripherals_i/i_udma/i_gcd/gcd_core_0/state_reg
 TreeUpdate [SetDefaultTree]
-WaveRestoreCursors {{Cursor 1} {12557709895 ps} 0}
+WaveRestoreCursors {{Cursor 1} {10007374362 ps} 0}
 quietly wave cursor active 1
 configure wave -namecolwidth 150
 configure wave -valuecolwidth 100
@@ -60,4 +69,4 @@ configure wave -griddelta 40
 configure wave -timeline 0
 configure wave -timelineunits ns
 update
-WaveRestoreZoom {12557064546 ps} {12557793798 ps}
+WaveRestoreZoom {9968389607 ps} {10030082984 ps}

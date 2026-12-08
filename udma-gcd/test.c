@@ -42,6 +42,31 @@ int main()
     // Write data
     *(volatile uint32_t *)(0x1A102480u + 0x20u) = 35; // REG_DATA_A - BASEADDR+0x20
     *(volatile uint32_t *)(0x1A102480u + 0x24u) = 25; // REG_DATA_B - BASEADDR+0x24
+    *(volatile uint32_t *)(0x1A102480u + 0x28u) = 0; // REG_GCD_CFG - BASEADDR+0x28
+    
+    pos_delay_busy_us(10);
+
+    // Read data
+    reg_val = *(volatile uint32_t *)(0x1A102480u + 0x2Cu); // REG_DATA_R - BASEADDR+0x2C
+    printf("R=%x\r\n", reg_val);
+
+    // Write data
+    *(volatile uint32_t *)(0x1A102480u + 0x20u) = 128; // REG_DATA_A - BASEADDR+0x20
+    *(volatile uint32_t *)(0x1A102480u + 0x24u) = 8; // REG_DATA_B - BASEADDR+0x24
+    *(volatile uint32_t *)(0x1A102480u + 0x28u) = 0; // REG_GCD_CFG - BASEADDR+0x28
+    
+    pos_delay_busy_us(10);
+
+    // Read data
+    reg_val = *(volatile uint32_t *)(0x1A102480u + 0x2Cu); // REG_DATA_R - BASEADDR+0x2C
+    printf("R=%x\r\n", reg_val);
+    
+    // Write data
+    *(volatile uint32_t *)(0x1A102480u + 0x20u) = 1152; // REG_DATA_A - BASEADDR+0x20
+    *(volatile uint32_t *)(0x1A102480u + 0x24u) = 471; // REG_DATA_B - BASEADDR+0x24
+    *(volatile uint32_t *)(0x1A102480u + 0x28u) = 0; // REG_GCD_CFG - BASEADDR+0x28
+    
+    pos_delay_busy_us(10);
 
     // Read data
     reg_val = *(volatile uint32_t *)(0x1A102480u + 0x2Cu); // REG_DATA_R - BASEADDR+0x2C
