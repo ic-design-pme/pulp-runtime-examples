@@ -21,12 +21,14 @@ do /home/erwin/pulp_repo/pulp-runtime-examples/hello-sim/wave.do
 #################################################################
 
 # Check status
-git status
 git branch
 git branch -a
+git tag
+git status
 
-3 Comparing
+# Comparing
 git diff --stat master v2.0.0-baseline
+git diff --stat example/udma-gcd/apb-cfg-gcd-itrpt example/udma-gcd/apb-cfg-gcd
 git diff --stat HEAD origin/$(git branch --show-current)
 git fetch origin && git diff --stat origin/$(git branch --show-current)
 
@@ -37,6 +39,9 @@ git push -u origin example/udma-gcd/apb-cfg-regs
 # Switch branch
 git checkout example/axi-gcd
 git switch master
+
+# Reset branch pointer
+git reset --hard example/udma-gcd/apb-cfg-gcd
 
 # Create tag
 git tag -a v0.1 -m "Implemented APB to uDMA CFG register example."
